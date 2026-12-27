@@ -1,0 +1,19 @@
+# Prices in USD per 1,000,000 tokens. All numbers below are illustrative.
+models:
+  - alias: demo
+    model: local-echo
+    input_usd: 1
+    output_usd: 2
+  - alias: openai
+    model: gpt-4o-mini
+    base_url: https://api.openai.com/v1
+    key_env: OPENAI_API_KEY
+    input_usd: 0.15
+    output_usd: 0.60
+  # Add another OpenAI-compatible upstream with a distinct alias and key_env.
+  # - alias: custom
+  #   model: your-model
+  #   base_url: https://example.org/v1
+  #   key_env: CUSTOM_API_KEY
+  #   input_usd: 1.5
+  #   output_usd: 5

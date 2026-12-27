@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="fan-api">
+ <defs>
+  <linearGradient id="sky" x2=".65" y2="1">
+   <stop stop-color="#62d8ff"/><stop offset="1" stop-color="#2563f5"/>
+  </linearGradient>
+  <linearGradient id="sea" x1=".6" x2=".45" y2="1">
+   <stop stop-color="#34edd2"/><stop offset="1" stop-color="#00b5aa"/>
+  </linearGradient>
+ </defs>
+ <path fill="url(#sky)" d="M77 5C46 22 22 52 10 92c14-9 33-16 51-17C62 48 68 25 80 8q2-6-3-3Z"/>
+ <path fill="url(#sea)" d="M87 16c-11 23-16 40-17 59 18 0 33 5 45 11-5-28-14-49-28-70Z"/>
+ <path fill="url(#sky)" d="M6 105c31-21 59-26 91-17 9 3 17 4 26 0-13 26-48 38-75 30 24-1 36-7 46-14-29 10-59-9-88 1Z"/>
+</svg>

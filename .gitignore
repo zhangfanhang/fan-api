@@ -1,0 +1,16 @@
+/.cache/
+/.local/
+.env
+.env.*
+!.env.example
+*.log
+*.exe
+/fan-api
+web/node_modules/
+web/dist/
+coverage.out
+.idea/
+.vscode/
+.DS_Store
+/config.local.yaml
+/pgdata/

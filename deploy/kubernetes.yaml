@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fan-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fan-api
+  template:
+    metadata:
+      labels:
+        app: fan-api
+    spec:
+      terminationGracePeriodSeconds: 65
+      automountServiceAccountToken: false
+      containers:
+        - name: gateway
+          image: fan-api:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - secretRef:
+                name: fan-api-env
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            periodSeconds: 5
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fan-api
+spec:
+  selector:
+    app: fan-api
+  ports:
+    - port: 8080
+      targetPort: 8080

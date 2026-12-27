@@ -1,0 +1,319 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #f4f7fc;
+  font:
+    14px/1.6 Inter,
+    system-ui,
+    'Microsoft YaHei',
+    sans-serif;
+  color: #102444;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 28px;
+  letter-spacing: -0.7px;
+}
+h3 {
+  margin: 28px 0 12px;
+}
+p {
+  color: #677893;
+  margin: 4px 0 12px;
+}
+small,
+code {
+  color: #687993;
+}
+code {
+  font:
+    13px ui-monospace,
+    Consolas,
+    monospace;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 26px;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -1px;
+  color: white;
+}
+.brand img {
+  width: 43px;
+}
+.welcome {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 4vw;
+  background: radial-gradient(ellipse at 25% 35%, #d8e9ff, transparent 60%), #f1f5fc;
+}
+.login {
+  width: min(100%, 1020px);
+  min-height: 520px;
+  display: grid;
+  grid-template-columns: 52% 48%;
+  background: white;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 32px 92px -30px #19396c3b;
+}
+.scene {
+  background: url(./coast.svg) center/cover;
+  padding: 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.coordinates {
+  font: 11px monospace;
+  letter-spacing: 2px;
+  color: #b7dcff;
+}
+.signin {
+  padding: clamp(30px, 5vw, 64px);
+  align-self: center;
+}
+.signin h1 {
+  margin-top: 10px;
+  font-size: 30px;
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 2.2px;
+  color: #2466ea;
+  font-weight: 700;
+}
+.signin form {
+  margin: 32px 0 18px;
+}
+.signin label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.signin .ant-btn {
+  margin-top: 18px;
+  height: 46px;
+}
+.signin .ant-input-affix-wrapper {
+  height: 46px;
+}
+.signin .ant-input-prefix {
+  color: #8694aa;
+  margin-right: 10px;
+}
+.shell {
+  display: grid;
+  grid-template-columns: 214px minmax(0, 1fr);
+  min-height: 100dvh;
+}
+aside {
+  background: #0b2044;
+  padding: 28px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
+}
+aside .brand {
+  padding: 0 10px;
+}
+nav {
+  flex: 1;
+}
+aside button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: none;
+  border-radius: 9px;
+  font: inherit;
+  background: none;
+  color: #bfd0ed;
+  padding: 12px 16px;
+  cursor: pointer;
+  margin-bottom: 6px;
+  white-space: nowrap;
+}
+aside button:hover {
+  background: #ffffff12;
+}
+aside button.active {
+  background: #235ce2;
+  color: white;
+}
+aside .anticon {
+  font-size: 17px;
+}
+.content {
+  width: 100%;
+  max-width: 1530px;
+  margin: 0 auto;
+  min-width: 0;
+  padding: 36px clamp(18px, 3.5vw, 62px);
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 18px 0 24px;
+}
+.summary > span {
+  background: #fff;
+  padding: 22px 24px;
+  border: 1px solid #e6ebf5;
+  border-radius: 14px;
+  color: #61728e;
+  font-size: 13px;
+}
+.summary .anticon {
+  margin-right: 9px;
+  color: #2466ef;
+  font-size: 16px;
+}
+.summary b {
+  display: block;
+  color: #102444;
+  font-size: clamp(18px, 1.8vw, 27px);
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.summary small {
+  font-size: 15px;
+  font-weight: 400;
+}
+.ant-table .ant-btn-link {
+  padding-inline: 3px;
+}
+.ant-alert {
+  margin-bottom: 16px;
+}
+.ant-input-number {
+  width: 100%;
+}
+.play {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 2fr 3fr;
+}
+.play > * {
+  min-width: 0;
+}
+.fields {
+  display: grid;
+  gap: 10px;
+}
+.fields label {
+  font-weight: 500;
+}
+pre {
+  margin: 0;
+  color: #bef8eb;
+  background: #0d2041;
+  border-radius: 12px;
+  padding: 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 65vh;
+  overflow: auto;
+}
+@media (max-width: 950px) {
+  .shell,
+  .play {
+    display: block;
+  }
+  aside {
+    flex-direction: row;
+    align-items: center;
+    padding: 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  aside button {
+    width: auto;
+    margin: 0;
+    padding: 8px;
+    gap: 6px;
+  }
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+  }
+  .summary {
+    gap: 8px;
+  }
+  .summary > span {
+    padding: 12px;
+  }
+  .play > * {
+    margin-bottom: 16px;
+  }
+}
+@media (max-width: 730px) {
+  .login {
+    display: block;
+    max-width: 460px;
+  }
+  .scene {
+    height: 210px;
+    background-position: center 56%;
+    padding: 18px;
+  }
+  .coordinates {
+    display: none;
+  }
+  .signin {
+    padding: 26px;
+  }
+  .brand {
+    font-size: 22px;
+  }
+  .brand img {
+    width: 34px;
+  }
+  aside {
+    justify-content: space-between;
+  }
+  nav {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: space-between;
+  }
+  aside button {
+    font-size: 13px;
+  }
+  header,
+  .summary {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .summary > span {
+    flex: auto;
+  }
+  .content {
+    padding: 20px 14px;
+  }
+  .ant-pro-table-list-toolbar-container {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
