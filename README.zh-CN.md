@@ -1,5 +1,6 @@
 <p align="center"><img src="web/public/logo.svg" width="108" height="108" alt="fan-api"></p>
 <h1 align="center">fan-api</h1>
+<p align="center"><a href="https://zhangfanhang.github.io/fan-api/">在线学习手册</a></p>
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ru.md">Русский</a> · <a href="README.ja.md">日本語</a></p>
 
 **给前端开发者的 Go 模型网关学习项目。** 从 React 点击「发送请求」开始，跟着一条消息走过 Gin、模型路由、PostgreSQL 行锁和费用结算，最后在管理台核对账单。无需厂商账号即可用本地模型练习。

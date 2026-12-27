@@ -1,5 +1,6 @@
 <p align="center"><img src="web/public/logo.svg" width="108" height="108" alt="fan-api"></p>
 <h1 align="center">fan-api</h1>
+<p align="center"><a href="https://zhangfanhang.github.io/fan-api/">オンライン手順書（中国語）</a></p>
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ru.md">Русский</a> · <a href="README.ja.md">日本語</a></p>
 
 **フロントエンド開発者が Go を学ぶためのモデルゲートウェイです。** React のフォームから PostgreSQL のトランザクションまで、1 件のリクエストを追いかけて利用額を検算できます。ローカルのシミュレーターには外部サービスのアカウントが不要です。

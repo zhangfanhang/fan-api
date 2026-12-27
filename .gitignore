@@ -8,6 +8,12 @@
 /fan-api
 web/node_modules/
 web/dist/
+docs/node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+docs/.vitepress/.temp/
+docs/public/logo.svg
+docs/public/coast.svg
 coverage.out
 .idea/
 .vscode/

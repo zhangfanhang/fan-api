@@ -1,5 +1,6 @@
 <p align="center"><img src="web/public/logo.svg" width="108" height="108" alt="fan-api"></p>
 <h1 align="center">fan-api</h1>
+<p align="center"><a href="https://zhangfanhang.github.io/fan-api/">Документация на китайском</a></p>
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ru.md">Русский</a> · <a href="README.ja.md">日本語</a></p>
 
 **Учебный шлюз на Go для фронтенд-разработчиков.** Проследите путь сообщения от формы React до транзакции PostgreSQL и сверьте стоимость в панели управления. Локальный симулятор работает без учётной записи у поставщика моделей.

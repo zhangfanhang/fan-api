@@ -47,4 +47,20 @@ pg_restore --exit-on-error -h 127.0.0.1 -U fan -d fan_restore $dump
 
 示例没有自动删除明细。不要直接清空 calls，否则历史汇总、限流和对账都会不一致。重启后如发现异常 pending，按 [SQL 核账](billing.md) 查历史，并与厂商记录核对。
 
+## 维护这个文档站
+
+文档站与管理台使用独立的依赖。以下命令在仓库根目录执行，Node.js 版本使用 24。开发预览和静态站点都以 `/fan-api/` 为根路径。
+
+```sh
+npm --prefix docs ci
+npm --prefix docs run dev
+# 停止开发服务器后，验证生产构建
+npm --prefix docs run build
+npm --prefix docs run preview
+```
+
+修改 docs 下的 Markdown 即可更新正文。如果增加章节，记得在 [VitePress 配置](../docs/.vitepress/config.mts) 的 sidebar 添加入口。帆船图形来自管理台，构建前会自动复制。架构图和时序图用 Mermaid 语法编写，构建时生成 SVG。
+
+推送到 main 后，[文档工作流](https://github.com/zhangfanhang/fan-api/actions/workflows/pages.yml) 会在文档、帆船素材或部署配置变化时构建并发布。GitHub Pages 只托管生成的静态文件，不运行 Go 服务，也不需要数据库、管理员密钥或上游密钥。不要把真实凭证写入文档示例或截图。
+
 [手册首页](README.md)

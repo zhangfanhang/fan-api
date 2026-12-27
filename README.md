@@ -1,5 +1,6 @@
 <p align="center"><img src="web/public/logo.svg" width="108" height="108" alt="fan-api"></p>
 <h1 align="center">fan-api</h1>
+<p align="center"><a href="https://zhangfanhang.github.io/fan-api/">Documentation (中文)</a></p>
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ru.md">Русский</a> · <a href="README.ja.md">日本語</a></p>
 
 **A small Go gateway for learning how a model request becomes a bill.** Follow a request from a React form to a PostgreSQL transaction, then check the result in the dashboard. No vendor account is needed for the local simulator.

@@ -1,0 +1,14 @@
+{
+  "name": "fan-api-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node .vitepress/assets.mjs && vitepress dev",
+    "build": "node .vitepress/assets.mjs && vitepress build",
+    "preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "beautiful-mermaid": "1.1.3",
+    "vitepress": "1.6.4"
+  }
+}
