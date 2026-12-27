@@ -16,18 +16,37 @@ jobs:
           --health-cmd pg_isready --health-interval 5s
           --health-timeout 3s --health-retries 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-go@v7.1.0
         with:
           go-version: '1.27.x'
       - run: go vet ./...
       - run: go test -race ./...
         env:
           TEST_DATABASE_URL: postgres://postgres:ci-only@127.0.0.1:5432/postgres?sslmode=disable
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: '24'
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm --prefix web ci
       - run: npm --prefix web run build
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Start the local stack and verify the console and simulator
+        run: |
+          export ADMIN_KEY=$(openssl rand -hex 32)
+          export POSTGRES_PASSWORD=$(openssl rand -hex 32)
+          trap 'docker compose down' EXIT
+          docker compose up -d --build
+          url=http://127.0.0.1:8080
+          curl -fsS --retry 10 --retry-all-errors --retry-delay 2 "$url/healthz" | jq -e '.status == "ok"'
+          curl -fsS "$url/" | grep -q 'fan-api'
+          token=$(curl -fsS "$url/admin/keys" -H "Authorization: Bearer $ADMIN_KEY" \
+            --json '{"name":"ci","budget_cents":100,"rpm":2,"enabled":true}' | jq -er '.token')
+          curl -fsS "$url/v1/chat/completions" -H "Authorization: Bearer $token" \
+            --json '{"model":"demo","messages":[{"role":"user","content":"Hi"}]}' | jq -e '.usage.total_tokens == 11'
+          curl -fsS "$url/admin/keys/1/usage" -H "Authorization: Bearer $ADMIN_KEY" | jq -e '.key.spent_nano == 20000'
